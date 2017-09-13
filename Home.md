@@ -10,4 +10,4 @@ Welcome to the inf323-utfsm-grupo03 wiki!
 **Issue #5: Multiple disk config**
 - Format disk /dev/sdb into ext4 with mkfs.ext4 /dev/sdb
 - We end up going with ext4 as the file system because xfs has errors.
-TO DO: flag LVM
+- TO DO: flag LVM and fstab
