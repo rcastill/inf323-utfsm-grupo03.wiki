@@ -61,5 +61,11 @@ enabled=1
 _Important:_ This repo file content is valid for `Centos` distro
 
 - Now it's safe to run `# yum install nginx` to install nginx
-- To start the `nginx` service under a `systemd` enabled os: `systemctl start nginx`
-- To enable (start at boot) the `nginx` service under a `systemd` enabled os: `systemctl enable nginx`
+- To start the `nginx` service under a `systemd` enabled os: `# systemctl start nginx`
+- To enable (start at boot) the `nginx` service under a `systemd` enabled os: `# systemctl enable nginx`
+
+**Issue 7:**
+- Pendiente
+
+**Issue 8: Configuración de un serverblock**
+- 
