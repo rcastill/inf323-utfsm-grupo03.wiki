@@ -68,10 +68,10 @@ _Important:_ This repo file content is valid for `Centos` distro
 - To start the `nginx` service under a `systemd` enabled os: `# systemctl start nginx`
 - To enable (start at boot) the `nginx` service under a `systemd` enabled os: `# systemctl enable nginx`
 
-**Issue 7:**
+**Issue #7:**
 - Pendiente
 
-**Issue 8: Configuration of a serverblock**
+**Issue #8: Configuration of a serverblock**
 - First a new user was created, named grupo03
 - We created the folder /srv/www/test/html for in order to store the serverblock
 - Then we changed the ownership of the folders from root to the user grupo03, and granted permissions to the folder of the type 755
@@ -85,3 +85,16 @@ server_names_hash_bucket_size 64;
 
 - Finally we created the serverblock by coping the default configuration for nginx servers into /etc/nginx/sites-available/test.conf, adding the name of the server and its root location, and finally enabling that serverblock by coping the conf into /etc/nginx/sites-enabled/test.conf
 - In order to test if the server was running, we did the following command: curl -H "Host:grupo03.mosorio.me" localhost.
+
+**Issue #9: Seguridad Mandatory Access Control**
+- It is useful to install audit tools to easily understand SE logs:
+
+```
+yum install setroubleshooting setools
+```
+
+- To run an analysis:
+```
+sealert -a /var/log/audit/audit.log
+```
+ _Important:_ Running such command failed because of a LOCALE issue. Temporarily solved by setting `export LC_CTYPE=en_US`
