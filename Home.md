@@ -12,7 +12,7 @@ Welcome to the inf323-utfsm-grupo03 wiki!
 - The we changed the name of the machine, adding to the file /etc/hosts the following line: 10.10.15.209 grupo03.mosorio.me grupo03
 - Now we edit the file /etc/sysconfig/network-scripts/ifcfg-eth0, so it ends up looking like this:
 
-DEVICE="eth0" \\
+DEVICE="eth0" //
 ONBOOT=yes \\
 BOOTPROTO=none \\
 IPADDR=10.10.15.209 \\
