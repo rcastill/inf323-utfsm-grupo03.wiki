@@ -46,3 +46,16 @@ Welcome to the inf323-utfsm-grupo03 wiki!
 - Format disk /dev/sdb into ext4 with mkfs.ext4 /dev/sdb
 - We end up going with ext4 as the file system because xfs has errors.
 - TO DO: flag LVM and fstab
+
+**Issue #6: Instalación de nginx**
+- `nginx` repos are not included by default in system repos, so, official `nginx` repos must be added by writing `/etc/yum.repos.d/nginx.repo`:
+
+```
+[nginx]
+name=nginx repo
+baseurl=http://nginx.org/packages/centos/$releasever/$basearch/
+gpgcheck=0
+enabled=1
+```
+
+_Important:_ This repo file content is valid for `Centos` distro
