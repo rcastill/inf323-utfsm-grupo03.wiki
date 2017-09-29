@@ -22,15 +22,17 @@ Welcome to the inf323-utfsm-grupo03 wiki!
 
 - Then we edit the file /etc/sysconfig/network-scripts/ifcfg-eth1, so it ends up this:
 
-    DEVICE="eth1"   
-    ONBOOT=yes   
-    BOOTPROTO=none   
-    IPADDR=204.87.169.119   
-    NETMASK =255.255.255.248   
-    GATEWAY =204.87.169.65   
-    DNS1 =200.1.19.129   
-    DNS2 =204.87.169.22   
-    IPV6INIT=no   
+```
+DEVICE="eth1"   
+ONBOOT=yes   
+BOOTPROTO=none   
+IPADDR=204.87.169.119   
+NETMASK =255.255.255.248   
+GATEWAY =204.87.169.65   
+DNS1 =200.1.19.129   
+DNS2 =204.87.169.22   
+IPV6INIT=no  
+``` 
 
 - Finally, we reboot the server, with the command reboot.
 
