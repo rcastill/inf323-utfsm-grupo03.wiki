@@ -69,7 +69,8 @@ _Important:_ This repo file content is valid for `Centos` distro
 - To enable (start at boot) the `nginx` service under a `systemd` enabled os: `# systemctl enable nginx`
 
 **Issue #7:**
-- Pendiente
+- We define the zone "public" for the public zone, and the zone "work" for the private zone.
+- Each zone has an interface on them,  "eth0" and "eth1" for the private and public zone, respectively
 
 **Issue #8: Configuration of a serverblock**
 - First a new user was created, named grupo03
