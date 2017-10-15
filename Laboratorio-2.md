@@ -9,3 +9,20 @@ TO DO
 **Issue #13: Instalación de Percona Server**
 
 - La contraseña para el usuario root quedo como **Grupo.03**.
+- El usuario creado se llama **'OpenCartUser'@'localhost'**, y su contraseña es **OpenCart.1234**. Este se creo mediante la siguiente invocación:
+
+```
+'OpenCartUser'@'localhost' IDENTIFIED BY 'OpenCart.1234';
+```
+
+- Se creo la base de datos **OpenCartDB**, mediante la siguiente linea dentro de MySql:
+
+```
+CREATE DATABASE OpenCartDB;
+```
+
+- Se la entrego todos los privilegios a OpenCartUser sobre la base de datos OpenCartDB, mediante lo siguiente:
+
+```
+GRANT ALL PRIVILEGES ON OpenCartDB.* TO 'OpenCartUser'@'localhost';
+```
