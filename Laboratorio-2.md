@@ -4,7 +4,15 @@
 
 - En este caso utilizaremos TCP para la conexion, ya que nos ahorramos configuracion, ya que nginx ya esta corriendo en TCP.
 - En este caso, como no utilizamos socket, no definimos usuario ni grupo, pero de haber utilizado socket, tendriamos que definir al usuario y al grupo como nginx, puesto que este es el usuario en donde esta corriendo nginx.
-TO DO
+- Ahora explicaremos las variables pedidas:
+
+    - pm.max_children: El numero máximo de procesos hijos a ser creados (ya sea de inmediato, si el gestionador de procesos se coloca en modo estático, o el máximo posible que se pueden crear, de ser puesto en dinámico), luego, este valor nos dirá el numero de peticiones que podrán llegar a ser resueltas al mismo tiempo. La mejor forma de estimarlo seria midiendo el trafico que recibe nuestro servidor, a modo de intentar dar con un valor promedio, el cual sea capaz de servir a la mayor cantidad de usuarios posibles en el menor tiempo, mientras que al mismo tiempo no sature el servidor.
+    - pm.start_servers: Numero de procesos hijo que se crearan al iniciar el servicio (por lo tanto, solo se utiliza en modo dinámico). Para calcularlo tendríamos que considerar el mínimo promedio de usuarios que utilizan el servicio en cada momento, ademas de considerar un grupo extra de servidores que se deberán quedar ociosos, esperando para servir a los usuarios en cuanto lleguen.
+    - pm.min_spare_servers: La cantidad mínima de procesos que pueden encontrarse en estado ocioso (se utiliza solo en modo dinámico, y es necesario en este modo). Se considera al momento de calcular la cantidad de servidores en start up.
+    - pm.max_spare_servers: La cantidad máxima de procesos que pueden encontrarse en estado ocioso (se utiliza solo en modo dinámico, y es necesario en este modo). Para calcularlo tenemos que considerar las capacidades de nuestro propio servidor, ademas del trafico promedio que este recibe, ya que podemos ahorrar muchos recursos eliminando procesos ociosos de mas.
+    - pm.mas_requests: El numero de peticiones que cada proceso hijo debería ejecutar antes de reaparecer. Se utiliza para lidiar con problemas de memory leak que algunas librerías de terceros presentan. Por defecto su valor es 0, que significa infinitas peticiones. Su valor, de ser necesario usarlo, se debería medir de forma experimental, mediante ensayo y error, a modo de dar con un valor optimo que permita una buena cantidad de peticiones en cada proceso, pero que al mismo tiempo evite los errores ya mencionados.
+
+- EL slow log es como un log de errores, pero que detecta los scripts lentos que están corriendo en nuestro server, los cuales ralentizan al mismo, y que no pueden ser detectados por un error log, ya que no están generando un error, pero hacen que todo funcione mas lento. El caso en que se tienen que utilizar es precisamente ese: cuando nuestro servidor se empieza a comportar extrañamente lento, a modo de encontrar el script que lo está causando.
 
 **Issue #13: Instalación de Percona Server**
 
