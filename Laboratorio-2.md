@@ -56,3 +56,4 @@ GRANT ALL PRIVILEGES ON OpenCartDB.* TO 'OpenCartUser'@'localhost';
 ```
 
 - Cabe destacar que tuvimos un problema que indicaba `no input file specified` al intentar ingresar a la página. Luego de investigar, se trataba de un problema de permisos. El proceso `php-fpm` estaba corriendo bajo el usuario `nginx` (por defecto), sin embargo, nuestra instancia de `nginx` estaba corriendo bajo el usuario `grupo03`, por lo que debimos cambiar el usuario:grupo `nginx:nginx` a `grupo03:grupo03` en las configuraciones del `pool` de `php-fpm` bajo `/etc/php-fpm.d/www.conf` en las keys `user` y `group` respectivamente.
+- Lo anterior fue logrado gracias a [https://stackoverflow.com/questions/24325695/nginx-and-php-fpm-socket-owner](https://stackoverflow.com/questions/24325695/nginx-and-php-fpm-socket-owner)
