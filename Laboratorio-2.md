@@ -34,3 +34,25 @@ CREATE DATABASE OpenCartDB;
 ```
 GRANT ALL PRIVILEGES ON OpenCartDB.* TO 'OpenCartUser'@'localhost';
 ```
+
+**Issue 12: Configuración de serverblock de nginx**
+- Habiendo instalado `php-fpm` hay que configurar `nginx` para usarlo como procesador; para esto se debe hacer configurar el serverblock del sitio en cuestión bajo `/etc/nginx/sites-enabled/`. `nginx` ya viene con la mayor parte de la configuración comentada, por lo que hay que des/comentar lo siguiente:
+
+```conf
+    #
+    location ~ \.php$ {
+	fastcgi_pass   127.0.0.1:9000;
+        fastcgi_index  index.php;
+        include        fastcgi_params;
+	fastcgi_param  SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+
+    # deny access to .htaccess files, if Apache's document root
+    # concurs with nginx's one
+    #
+    location ~ /\.ht {
+        deny  all;
+    }
+```
+
+- Cabe destacar que tuvimos un problema que indicaba `no input file specified` al intentar ingresar a la página. Luego de investigar, se trataba de un problema de permisos. El proceso `php-fpm` estaba corriendo bajo el usuario `nginx` (por defecto), sin embargo, nuestra instancia de `nginx` estaba corriendo bajo el usuario `grupo03`, por lo que debimos cambiar el usuario:grupo `nginx:nginx` a `grupo03:grupo03` en las configuraciones del `pool` de `php-fpm` bajo `/etc/php-fpm.d/www.conf` en las keys `user` y `group` respectivamente.
