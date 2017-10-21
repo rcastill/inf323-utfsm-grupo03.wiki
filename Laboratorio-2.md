@@ -16,7 +16,7 @@
 
 **Issue #13: Instalación de Percona Server**
 
-- La contraseña para el usuario root quedo como **Grupo.03**.
+- La contraseña para el usuario root quedo como **grupo03DB!**.
 - El usuario creado se llama **'OpenCartUser'@'localhost'**, y su contraseña es **OpenCart.1234**. Este se creo mediante la siguiente invocación:
 
 ```
@@ -62,3 +62,4 @@ GRANT ALL PRIVILEGES ON OpenCartDB.* TO 'OpenCartUser'@'localhost';
 - Se siguieron las instrucciones del README, pero se usaron permisos 0750.
 - Hubo problemas al tratar de seguir la instalación. El log encontrado en `/var/log/nginx/error.log` sugería que era un problema de permisos ya que `php-fpm` intentaba ejecutar `fopen` fallando con `permission denied`, sin embargo los permisos estaban bien configurados, por lo que se ejecutó un análisis sobre `selinux` (`sealert -a /var/log/audit/audit.log`) y se siguió una solución que era común para la mayoría de los problemas ejecutando `setsebool -P httpd_unified`. Problemas similares fueron tomados como referencia de: [https://stackoverflow.com/questions/3882244/php-fopen-permission-denied](https://stackoverflow.com/questions/3882244/php-fopen-permission-denied) y [https://unix.stackexchange.com/questions/337704/selinux-is-preventing-nginx-from-writing-via-php-fpm](https://unix.stackexchange.com/questions/337704/selinux-is-preventing-nginx-from-writing-via-php-fpm)
 - Para el plugin mysql de php (requerido por opencart) se optó por `php-mysqlnd` bajo el siguiente argumento [https://serverfault.com/questions/400434/php-mysqlnd-or-php-mysql](https://serverfault.com/questions/400434/php-mysqlnd-or-php-mysql). Además esta parte (la de instalación de plugins de php, resultó con conflictos en `yum` ya que estamos usando `php 5.6` de un repositorio externo; la solución fue especificar el nombre del paquete del repositorio externo (prefijado con `php56u`).
+- Siguiendo las recomendaciones del README, no se utilizó el usuario `root` de la base de datos, en cambio, se creó el usuario `opencart` con contraseña `G03c4rt0p3n!` junto a la DB `opencart`.
