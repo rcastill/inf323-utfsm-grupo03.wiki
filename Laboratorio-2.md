@@ -136,6 +136,29 @@ localhost ansible_connection=local
     - serverblock.yml: El encargado de realizar las configuraciones iniciales del serverblock.
     - TLS.yml: El encargado de descargar y configurar los certificados.
 
+**Issue #16: Nueva Máquina**
+- La mayoría de las configuraciones fueron realizadas en #15 con la automatización mediante `ansible`.
+- Se permite la interacción entre máquinas por el puerto `3306/tcp` agregando el servicio `mysql` a las zonas `work` de ambas máquinas que están asociadas a la interfaz privada de cada una.
+
+**Issue #17: Reparando la configuración anterior**
+- `worker_processes`: 
+
+Syntax:	worker_processes number | auto;
+Default:	worker_processes 1;
+
+El valor óptimo es el número de cpu's (es un buen comienzo). Auto intenta auto detectar esa cantidad (configuración usada).
+
+- `worker_connections`: Cantidad máxima de conexiones simultáneas que 1 `worker` puede tener.
+- `server_tokens`:
+
+Syntax:	server_tokens on | off | build | string;
+Default: server_tokens on;
+
+Se cambia la configuración a `off`, para garantizar mayor seguridad (no indicar versión de `nginx` en el header).
+
+- `listen`: se configura para aceptar `ssl`
+- Se configura `access_log` y `error_log` en `server block` para que sean diferenciados en `/var/log/nginx/opencart.{error,access}.log`. Sin embargo, se mantiene la configuración por defecto en `/etc/nginx/nginx.conf` y por ende se tienen logs replicados (el último es del servidor en general).
+
 **Issue #18: TLS**
 
 - Se guardaron los certificados _fullchain.pem_ y _privkey.pem_ dentro de una nuevo carpeta tls, la cual se encuentra en _/etc/tls/_. Se utilizo fullchain ya que es el certificado mas usado por los software de servidores, y privkey ya que el generador de SSL lo pedia explicitamente.
