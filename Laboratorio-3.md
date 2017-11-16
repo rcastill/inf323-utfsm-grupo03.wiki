@@ -1,0 +1,1 @@
+**Issue #20: Optimización Base de Datos (Master)**
