@@ -14,6 +14,8 @@
 
 **Issue #21: Optimización Base de Datos (Slave)**
 
+TO DO: rcastillo
+
 **Issue #22: Replicación**
 
 * Se siguio al pie de la letra la documentacion dada.
