@@ -22,5 +22,7 @@
 ```
 chown -R mysql:mysql /var/lib/mysql
 restorecon -Rv /var/lib/mysql
-
 ```
+
+* Tuvimos algunas dificultades menores para conectarnos desde el Slave al master, las cuales se debían a que estábamos usando la ip publica de este, en lugar de su ip privada.
+* El segundo gran problema que nos encontramos fue la inexistencia del archivo xtrabackup_binlog_info desde el lado del Slave, lo cual se debía a que no estábamos habilitando la configuración **log_bin** en el lado del Master. Una vez habilitada tuvimos que re hacer la configuración del Slave, replicarlo como tal desde el usuario root, y ahí funciono sin mayor problema.
