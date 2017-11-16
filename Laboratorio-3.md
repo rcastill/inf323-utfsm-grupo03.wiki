@@ -11,3 +11,16 @@
 * Se dejo el valor por defecto en innodb_log_buffer_size, ya que, como la instancia de MySql ya había sido iniciado, no iba a tener impacto en nuestras tablas.
 * Se desactivo lo relacionado con el query cache (query_cache_size=0 y query_cache_type=0), ya que se espera que los datos cambien constantemente en el tiempo, por lo que almacenar las queries en memoria terminaría siendo un desperdicio de la misma, y solo traería mas problemas para el sistema.
 * Para el tema del logging se opto por dejar el clasico log-error, a modo de detectar y debuggear la base de datos de ser necesario, ademas de habilitar y definir la localización de un slow-query-log, a modo de detectar e intentar optimizar aquellas queries que estén tardando una cantidad excesiva de tiempo.
+
+**Issue #21: Optimización Base de Datos (Slave)**
+
+**Issue #22: Replicación**
+
+* Se siguio al pie de la letra la documentacion dada.
+* El primer problema encontrado fue que, al enviar la copia de la DB hecha con innobackupex al Slave, el servicio de MySql no iniciaba, lo cual se debia a una falta de permisos por parte del Slave para acceder a los datos de la misma. Estos se resolvio entregando permisos de forma recursiva, y otorgando los permisos pedidos por SELinux, lo cual se hizo con:
+
+```
+chown -R mysql:mysql /var/lib/mysql
+restorecon -Rv /var/lib/mysql
+
+```
