@@ -14,7 +14,23 @@
 
 **Issue #21: Optimización Base de Datos (Slave)**
 
-TO DO: rcastillo
+Todas las configuraciones detalladas en el Issue #20 se mantienen para este caso.
+
+Adicionalmente, respecto a configuraciones de seguridad:
+
+- `max-allowed-packet: 16MB`, establece un tamaño máximo por paquete.
+- `max-connect-errors: 1000000`, máxima cantidad de conexiones seguidas que hayan sido interrumpidas.
+- `skip-name-resolve`, indica que los *hosts* deben ser indicados con IPs.
+- `sysdata-is-now`: normalizar la función date para que se comporte deterministamente como si fuera `now`.
+
+Finalmente, como se trata de un servidor *slave* hay configuraciones específicas para promover sólo lectura:
+
+- `read-only = 1`
+- `skip-slave-start = 1`, hay que iniciar el slave manualmente.
+- `log-slave-updates = 1`, habilitar el logging en el *slave*.
+- `relay-log = /var/lib/mysql/relay-bin`, similar al *bin-log* (registra updates en el slave)
+- `slave-net-timeout = 60`, 1 minuto de timeout master -> slave.
+- `sync-* = 1`, sincronizar distintos atributos del servidor master en el slave (info, relay-log, relay-log-info)
 
 **Issue #22: Replicación**
 
