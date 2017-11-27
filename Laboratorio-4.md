@@ -20,4 +20,4 @@ server {
 - Al intentar acceder a [jenkins](http://jenkins.grupo03.mosorio.me) el servidor tira error 502. Se verifica que el error es causado por `selinux`.
 - Se corre `sealert -a /var/log/audit/audit.log` indicando que la solución es habilitar la opción `httpd_can_network_connect`: `setsebool -P httpd_can_network_connect 1`
 - Se instalan los plugins de docker y git
-- Se configura el plugin de docker siguiendo el 3er paso de la [guía](https://www.katacoda.com/courses/jenkins/build-docker-images)
+- [PENDIENTE] Se necesita hacer un expose de la API de docker para usar la Docker URL en la configuración (se pondría `tcp://127.0.0.1:port`, donde `port` es el puerto en donde se expone la API) - Se configura el plugin de docker siguiendo el 3er paso de la [guía](https://www.katacoda.com/courses/jenkins/build-docker-images)
