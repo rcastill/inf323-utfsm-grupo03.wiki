@@ -17,5 +17,5 @@ server {
         }
 }
 ```
-- Al intentar acceder a [jenkins](https://jenkins.grupo03.mosorio.me) el servidor tira error 502. Se verifica que el error es causado por `selinux`.
+- Al intentar acceder a [jenkins](http://jenkins.grupo03.mosorio.me) el servidor tira error 502. Se verifica que el error es causado por `selinux`.
 - Se corre `sealert -a /var/log/audit/audit.log` indicando que la solución es habilitar la opción `httpd_can_network_connect`: `setsebool -P httpd_can_network_connect 1`
