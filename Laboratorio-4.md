@@ -2,3 +2,20 @@ Issue #26
 
 * user: grupo03sds
 * pass: grupod0ck3r
+
+**Issue 25: Levantar jenkins utilizando Docker**
+- Se corre el siguiente comando para iniciar el container `docker run -d -u root --name jenkins -p 8080:8080 -p 50000:50000 --env JAVA_OPTS="-Djava.util.logging.config.file=/var/jenkins_home/log.properties" -v /root/jenkins:/var/jenkins_home jenkins:1.651.1-alpine`
+- Se intenta abrir el puerto 8080 en la interfaz pública sin éxito. Existe un firewall sobre el cual no se tiene control.
+- La solución es hace un `proxy_pass` con nginx. Se crea el archivo `/etc/nginx/conf.d/jenkins.conf` con el siguiente contenido:
+```
+server {
+        server_name jenkins.grupo03.mosorio.me;
+        location / {
+                proxy_pass http://127.0.0.1:8080;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+        }
+}
+```
+- Al intentar acceder a [jenkins](https://jenkins.grupo03.mosorio.me) el servidor tira error 502. Se verifica que el error es causado por `selinux`.
+- Se corre `sealert -a /var/log/audit/audit.log` indicando que la solución es habilitar la opción `httpd_can_network_connect`: `setsebool -P httpd_can_network_connect 1`
