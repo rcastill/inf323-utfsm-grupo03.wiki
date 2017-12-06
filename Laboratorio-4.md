@@ -23,7 +23,20 @@ server {
 * Además, se realizo un enlace con jenkins, nuevamente enlazandolo a este repositorio, especificamente, con la carpeta grupo03_site, en donde se aloja la imagen de Django.
 * Cabe destacar que dicha imagen se fue expandiendo para crear la app.
 * Hay que configurar el `Docker plugin` de jenkins. Esto significa 2 tareas principales:
- - Abrir un puerto para utilizar la API de docker por tcp: Se modifica el servicio de dockerd utilizando `systemctl edit docker`
+ - Abrir un puerto para utilizar la API de docker por tcp: Se modifica el servicio de dockerd utilizando `systemctl edit docker` y se ingresa el siguiente contenido
+
+```
+[Service]
+ExecStart=
+ExecStart=/usr/bin/dockerd -H tcp://172.17.0.1:2375 -H unix://var/run/docker.sock
+```
+
+**Nota:** la interfaz 172.17.0.1 es la red interna que comparten los containers.
+
+*El primer `ExecStart` es necesario para sobre escribir la configuración anterior*
+
+ - Fijar el puerto al que la imagen de Docker expondrá el puerto 22 (ssh) desde Jenkins.
+ - Abrir puertos 2375 (API docker) y el que haya sido fijado en el paso anterior en el firewall
 
 **Issue #27: Levantar la aplicación de django**
 
