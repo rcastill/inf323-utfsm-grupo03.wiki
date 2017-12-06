@@ -1,8 +1,3 @@
-Issue #26
-
-* user: grupo03sds
-* pass: grupod0ck3r
-
 **Issue 25: Levantar jenkins utilizando Docker**
 - Se corre el siguiente comando para iniciar el container `docker run -d -u root --name jenkins -p 8080:8080 -p 50000:50000 --env JAVA_OPTS="-Djava.util.logging.config.file=/var/jenkins_home/log.properties" -v /root/jenkins:/var/jenkins_home jenkins:1.651.1-alpine`
 - Se intenta abrir el puerto 8080 en la interfaz pública sin éxito. Existe un firewall sobre el cual no se tiene control.
@@ -21,3 +16,16 @@ server {
 - Se corre `sealert -a /var/log/audit/audit.log` indicando que la solución es habilitar la opción `httpd_can_network_connect`: `setsebool -P httpd_can_network_connect 1`
 - Se instalan los plugins de docker y git
 - [PENDIENTE] Se necesita hacer un expose de la API de docker para usar la Docker URL en la configuración (se pondría `tcp://127.0.0.1:port`, donde `port` es el puerto en donde se expone la API) - Se configura el plugin de docker siguiendo el 3er paso de la [guía](https://www.katacoda.com/courses/jenkins/build-docker-images)
+
+**Issue #26: Construir imagen Django**
+
+* Se creo una pagina en DockerHub, la cual se enlazo con este repositorio. El usuario de dicha pagina es: **grupo03sds**
+* Además, se realizo un enlace con jenkins, nuevamente enlazandolo a este repositorio, especificamente, con la carpeta grupo03_site, en donde se aloja la imagen de Django.
+* Cabe destacar que dicha imagen se fue expandiendo para crear el app.
+
+**Issue #27: Levantar la aplicación de django**
+
+* Se tomo la app que se creo para realizar la imagen en el punto anterior y se empezo a expandir, siguiendo el tutorial que se nos dio en la documentacion, puesto que no teniamos conocimientos previos en Django.
+* El docker-compose.yml entregado en la documentacion presentaba problemas para lanzarlo, por lo que se opto por usar el siguiente formato para el Dockerfile y para el docker-compose.yml:
+
+* * https://docs.docker.com/compose/django/
