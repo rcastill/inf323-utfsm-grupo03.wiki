@@ -21,7 +21,9 @@ server {
 
 * Se creo una pagina en DockerHub, la cual se enlazo con este repositorio. El usuario de dicha pagina es: **grupo03sds**
 * Además, se realizo un enlace con jenkins, nuevamente enlazandolo a este repositorio, especificamente, con la carpeta grupo03_site, en donde se aloja la imagen de Django.
-* Cabe destacar que dicha imagen se fue expandiendo para crear el app.
+* Cabe destacar que dicha imagen se fue expandiendo para crear la app.
+* Hay que configurar el `Docker plugin` de jenkins. Esto significa 2 tareas principales:
+ - Abrir un puerto para utilizar la API de docker por tcp: Se modifica el servicio de dockerd utilizando `systemctl edit docker`
 
 **Issue #27: Levantar la aplicación de django**
 
@@ -29,3 +31,18 @@ server {
 * El docker-compose.yml entregado en la documentacion presentaba problemas para lanzarlo, por lo que se opto por usar el siguiente formato para el Dockerfile y para el docker-compose.yml:
 
 * * https://docs.docker.com/compose/django/
+
+**Issue #28: Realizar proxy_pass a Jenkins**
+* La realización del `proxy_pass` a Jenkins fue explicada en la documentación del **Issue 25**. El proceso es análogo para el `proxy_pass` de Django:
+
+```
+# /etc/nginx/conf.d/django.conf
+server {
+        server_name django.grupo03.mosorio.me;
+        location / {
+                proxy_pass http://127.0.0.1:8000;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+        }
+}
+```
