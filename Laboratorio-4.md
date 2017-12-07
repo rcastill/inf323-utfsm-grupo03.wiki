@@ -45,6 +45,8 @@ ExecStart=/usr/bin/dockerd -H tcp://172.17.0.1:2375 -H unix://var/run/docker.soc
 
 * * https://docs.docker.com/compose/django/
 
+Un problema que se encontró utilizando docker-compose, es que la funcionalidad `depends-on` sólo garantiza secuencialidad, pero [no que la inicialización del servicio haya sido completada](https://stackoverflow.com/questions/30063907/using-docker-compose-how-to-execute-multiple-commands), por lo que se opta por utilizar el conocido script [wait-for-it.sh](https://github.com/vishnubob/wait-for-it) para esperar a que el servicio de postgres esté arriba antes de hacer la migración en la aplicación de Django. Esto se puede ver reflejado en el archivo `docker-compose.yml`.
+
 **Issue #28: Realizar proxy_pass a Jenkins**
 * La realización del `proxy_pass` a Jenkins fue explicada en la documentación del **Issue 25**. El proceso es análogo para el `proxy_pass` de Django:
 
