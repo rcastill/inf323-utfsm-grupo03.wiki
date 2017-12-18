@@ -1,0 +1,1 @@
+** Issue #30: Configuración Django con S3 **
