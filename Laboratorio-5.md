@@ -17,6 +17,7 @@
 - Se crea usuario administrador en aplicación de django cuyas credenciales están en el archivo especificado en la máquina principal
 
 **Issue #32: Balanceo de carga**
+
 <u>Métodos de balanceo</u>
 - *Round robin*: utiliza el conocido método round robin (elegir cíclicamente a las opciones)
 - *Least connections*: siempre se elige máquina con menos conexiones
